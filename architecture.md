@@ -32,3 +32,18 @@ Quality checks and tests run in parallel.
 The build starts only when both jobs succeed.
 Deployment starts only after a successful build
 on main and production approval.
+
+
+## Additional architectural decisions
+
+- CI and CD use the same workflow to simplify maintenance
+  and artifact sharing.
+- npm package data is cached to reduce repeated downloads.
+- Each job installs its own required dependencies.
+- Build artifacts are uploaded by the build job and
+  downloaded by the deployment job.
+- Failed quality checks or tests prevent the build.
+- A failed build prevents deployment.
+- Branch protection prevents merging failing code.
+- Outdated pull request runs are cancelled.
+- Production deployment is simulated.
