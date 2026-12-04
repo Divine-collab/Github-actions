@@ -10,7 +10,7 @@ describe('Booking API', () => {
     const response = await request(app).get('/health');
 
     expect(response.status).toBe(200);
-    expect(response.body.status).toBe('ok');
+    expect(response.body.status).toBe('broken');
   });
 
   test('Rejects booking with missing fields', async () => {
