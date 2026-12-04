@@ -109,7 +109,11 @@ function App() {
         <button type="submit">Create Booking</button>
       </form>
 
-      {error && <p role="alert" className="error">{error}</p>}
+      {error && (
+        <p role="alert" className="error">
+          {error}
+        </p>
+      )}
 
       <h2>Existing Bookings</h2>
 
@@ -123,10 +127,7 @@ function App() {
             <p>{booking.date.slice(0, 10)}</p>
           </div>
 
-          <button
-            className="cancel"
-            onClick={() => cancelBooking(booking.id)}
-          >
+          <button className="cancel" onClick={() => cancelBooking(booking.id)}>
             Cancel
           </button>
         </div>

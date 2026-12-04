@@ -14,9 +14,7 @@ app.get('/health', (req, res) => {
 
 // Get all bookings
 app.get('/bookings', async (req, res) => {
-  const result = await pool.query(
-    'SELECT * FROM bookings ORDER BY id DESC'
-  );
+  const result = await pool.query('SELECT * FROM bookings ORDER BY id DESC');
   res.json(result.rows);
 });
 
@@ -26,13 +24,13 @@ app.post('/bookings', async (req, res) => {
 
   if (!name || !service || !date) {
     return res.status(400).json({
-      error: 'All fields are required'
+      error: 'All fields are required',
     });
   }
 
   const result = await pool.query(
     'INSERT INTO bookings (name, service, date) VALUES ($1, $2, $3) RETURNING *',
-    [name, service, date]
+    [name, service, date],
   );
 
   res.status(201).json(result.rows[0]);
@@ -40,14 +38,13 @@ app.post('/bookings', async (req, res) => {
 
 // Cancel a booking
 app.delete('/bookings/:id', async (req, res) => {
-  const result = await pool.query(
-    'DELETE FROM bookings WHERE id = $1',
-    [req.params.id]
-  );
+  const result = await pool.query('DELETE FROM bookings WHERE id = $1', [
+    req.params.id,
+  ]);
 
   if (result.rowCount === 0) {
     return res.status(404).json({
-      error: 'Booking not found'
+      error: 'Booking not found',
     });
   }
 
